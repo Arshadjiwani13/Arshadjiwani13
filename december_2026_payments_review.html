@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>December 2026 in payments</title>
+<meta name="claude:search" content="A graphical one-page review of payments news in December 2026. A calendar of the month leads to charts, five main stories with simple diagrams, a region round-up, outages and dates to watch. Stone, black and brick colours. Also a monthly payments recap or fintech news infographic.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#000,#f3efe9);--panel:light-dark(#fff,#24211e);--soft:light-dark(#57524b,#b9b2a8);--line:light-dark(#bdb7ae,#48423c);--hot:light-dark(#b52f18,#ff8467);--brick:#c8371e;--mute:light-dark(#cfc9c0,#48423c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.in{max-width:1240px;margin:auto}
+.white{background:var(--panel)}.red{background:var(--brick);color:#fff}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05;margin:0 0 12px;max-width:19ch;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 8px;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:19px;line-height:1.25;margin:0 0 6px}p{margin:0 0 12px;max-width:68ch}
+a{color:inherit}a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.lede{font-size:18px;margin-bottom:24px}.note{font-size:14px;color:var(--soft)}
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--panel);border:2px solid var(--ink)}
+.cal>b{padding:8px 10px;border-bottom:2px solid var(--ink);font-size:14px}
+.day{padding:8px;min-height:104px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.day:nth-child(5n){border-right:0}.day time{font-weight:800;font-size:20px;display:block;line-height:1.1;margin-bottom:6px}
+.day.off time{color:var(--soft);font-weight:400}
+.ev{display:block;text-decoration:none;font-size:13.5px;line-height:1.3;padding:6px 8px;margin-top:4px;border:1.5px solid var(--ink);background:var(--panel);color:var(--ink)}
+.ev b{display:block}.ev.Rule{background:var(--brick);border-color:var(--brick);color:#fff}.ev.Outage{border-style:dashed}.ev:hover{text-decoration:underline}
+/* grids */
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,4vw,56px);margin-top:24px}
+.bar{display:grid;grid-template-columns:104px minmax(0,1fr);gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.trk{display:flex;align-items:center;gap:8px}.trk i{height:30px;background:var(--mute);flex:none;min-width:3px}.trk i.h{background:var(--brick)}.trk b{white-space:nowrap}
+.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:20px clamp(24px,4vw,56px);padding:32px 0;border-top:2px solid var(--ink)}
+.story .d{font-weight:700;color:var(--hot);margin:0 0 4px}
+.why{font-weight:500;margin:0}
+.flow{display:flex;align-items:stretch;gap:6px;margin:0;padding:0;list-style:none}
+.flow li{flex:1;padding:14px 12px;border:1.5px solid var(--ink);font-size:14.5px;line-height:1.35;background:var(--bg)}
+.flow li b{display:block;font-size:16px;margin-bottom:4px}.flow li.h{background:var(--brick);border-color:var(--brick);color:#fff}
+.flow .ar{flex:none;border:0;background:none;padding:0;align-self:center;font-size:20px}
+.cap{font-size:14px;color:var(--soft);margin:10px 0 0}
+.chg{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;font-size:14.5px}.chg li{border-top:1px solid var(--line);padding:8px 0}.chg b{display:block}
+.reg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px clamp(20px,3vw,40px);margin-top:20px}.reg div{border-top:2px solid var(--ink);padding-top:10px}.reg ul{margin:0;padding-left:18px;font-size:15px}.reg li{margin-bottom:6px}
+.next{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin-top:20px}.next b{display:block;font-size:26px;line-height:1.1;margin-bottom:6px}.next p{font-size:15px;margin:0}
+.src{columns:2;column-gap:40px;font-size:14px;padding-left:18px}.src li{break-inside:avoid;margin-bottom:6px}
+@media(max-width:800px){.story,.two{grid-template-columns:minmax(0,1fr)}.reg,.next{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cal{grid-template-columns:minmax(0,1fr)}.cal>b,.day.off{display:none}.day{display:grid;grid-template-columns:64px minmax(0,1fr);min-height:0;border-right:0}.day time{grid-row:1/9}.reg,.next,.chg{grid-template-columns:minmax(0,1fr)}.src{columns:1}.flow{flex-direction:column}.flow .ar{transform:rotate(90deg);line-height:1}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<header class="band"><div class="in">
+<h1>Regulators set the pace for payments in December</h1>
+<p class="lede">The US opened its instant payment system to cross-border use and finished key stablecoin rules. Europe passed its new payments law and struck a deal on the digital euro. Red marks a rule or law. Select any item to read more.</p>
+<div class="cal" id="cal"><b>Mon</b><b>Tue</b><b>Wed</b><b>Thu</b><b>Fri</b></div>
+<p class="note" style="margin-top:10px">Weekdays only. Items sit on the day they were announced or, for Citi, first reported.</p>
+</div></header>
+
+<section class="band white"><div class="in"><h2>Instant payments keep growing, from very different bases</h2>
+<p>These figures were published in December and cover the months just before it.</p>
+<div class="two">
+<div><h3>FedNow payments more than doubled in two quarters</h3><div data-c="fed"></div><p class="cap">Settled payments per quarter, 2026. Q3 value was $371bn, up from $271bn in Q1.</p></div>
+<div><h3>But The Clearing House’s RTP is still far larger</h3><div data-c="rtp"></div><p class="cap">US instant payments, Q3 2026. The RTP figure is a press estimate.</p></div>
+<div><h3>India’s UPI slipped from its October record</h3><div data-c="upi"></div><p class="cap">Payments per month. November was up about 21% on a year earlier, and had one day fewer than October.</p></div>
+<div><h3>US holiday growth came from online shopping</h3><div data-c="hol"></div><p class="cap">Mastercard SpendingPulse, retail excluding cars, 1 Nov to 20 Dec, change on a year earlier. Visa’s own estimate for all holiday retail was 5.0%.</p></div>
+</div></div></section>
+
+<section class="band white" style="padding-top:0"><div class="in"><h2 style="margin-bottom:20px">Five stories that mattered most</h2>
+
+<article class="story" id="fednow"><div><p class="d">United States, 1 December</p><h3>FedNow opens to cross-border payments</h3>
+<p>The Federal Reserve finalised a rule letting banks pass FedNow payments through intermediary banks. Before this, both sender and recipient had to be customers of US banks. The launch is set for 4 January 2027.</p>
+<p class="why">Why it matters: the US part of an international payment can now arrive in seconds. Taking part is optional through at least 2028, so reach will depend on which banks sign up.</p></div>
+<div><ol class="flow"><li><b>Bank abroad</b>Starts the payment</li><li class="ar" aria-hidden="true">→</li><li><b>US intermediary</b>Newly allowed role</li><li class="ar" aria-hidden="true">→</li><li class="h"><b>FedNow</b>Settles the US leg instantly</li><li class="ar" aria-hidden="true">→</li><li><b>US recipient</b>Gets paid</li></ol><p class="cap">Example of an incoming payment. The leg outside the US still runs on other systems.</p></div></article>
+
+<article class="story" id="psr"><div><p class="d">European Union, 15 December</p><h3>Europe adopts its new payments law</h3>
+<p>The European Parliament approved the Payment Services Regulation (PSR) and the third Payment Services Directive (PSD3). They still need signature and publication before the clock starts.</p>
+<p class="why">Why it matters: more of the cost of fraud moves from customers to payment firms, and banks must build name checks into every transfer, not just instant ones.</p></div>
+<div><ol class="flow"><li class="h"><b>Dec 2026</b>Parliament approves</li><li class="ar" aria-hidden="true">→</li><li><b>Early 2027</b>Publication expected</li><li class="ar" aria-hidden="true">→</li><li><b>Late 2028 to early 2029</b>Main rules apply</li><li class="ar" aria-hidden="true">→</li><li><b>Mid 2029</b>Name check on all transfers</li></ol>
+<ul class="chg"><li><b>Fraud refunds</b>For certain impersonation scams, decided within 15 business days</li><li><b>Spending limits</b>Customers set their own; remote increases wait four hours</li><li><b>Open banking</b>Dedicated bank interfaces and a permissions dashboard</li><li><b>Online platforms</b>Very large ones must check that financial advertisers are authorised</li></ul><p class="cap">Dates after 2026 are lawyers’ and trade press estimates that assume publication in early 2027.</p></div></article>
+
+<article class="story" id="euro"><div><p class="d">European Union, 10 December</p><h3>A political deal on the digital euro</h3>
+<p>EU governments and Parliament agreed the legal framework for a digital euro, along with stronger protection for cash. Basic use would be free, most businesses would have to accept it, and how much each person can hold would be capped.</p>
+<p class="why">Why it matters: Europe would gain a public way to pay beside cards and bank apps such as Wero. Both institutions must still formally approve the texts, and the European Central Bank then decides whether to issue.</p></div>
+<div><ol class="flow"><li class="h"><b>Dec 2026</b>Political deal</li><li class="ar" aria-hidden="true">→</li><li><b>Next</b>Formal approval</li><li class="ar" aria-hidden="true">→</li><li><b>2027</b>Pilot planned</li><li class="ar" aria-hidden="true">→</li><li><b>2029</b>Launch target</li></ol><p class="cap">A holding limit of about €3,000 has been discussed, but the final figure is not in the deal.</p></div></article>
+
+<article class="story" id="genius"><div><p class="d">United States, 10 to 23 December</p><h3>Stablecoins get their US rulebook</h3>
+<p>Three agencies moved within two weeks to put the GENIUS Act into practice. The Act, which governs payment tokens tied to a currency such as the dollar, takes effect on 18 January 2027.</p>
+<p class="why">Why it matters: banks and fintechs now know how to apply to issue. Holders should note that reserves kept at a bank do not give them deposit insurance.</p></div>
+<div><ol class="flow"><li><b>10 Dec, FDIC</b>Final rule for issuers owned by the banks it supervises</li><li><b>14 Dec, OCC</b>Starts taking applications</li><li><b>23 Dec, Treasury</b>Test for state regimes, open to issuers up to $10bn</li><li class="ar" aria-hidden="true">→</li><li class="h"><b>18 Jan 2027</b>Act takes effect</li></ol><p class="cap">Issuers already licensed by a state can carry on for up to 12 months while their state is certified.</p></div></article>
+
+<article class="story" id="deals"><div><p class="d">Global, 1 to 18 December</p><h3>Buyers paid for fraud tools and stablecoin access</h3>
+<p>Visa completed its purchase of BioCatch, which spots fraud from how people behave in their banking app. Thunes, a cross-border network, agreed to buy Denmark’s Januar, which offers stablecoin conversion and direct access to euro payments. Two payment start-ups also raised money: Coinflow, and Dutch business banking platform GoDutch.</p>
+<p class="why">Why it matters: large networks are buying these capabilities outright. Thunes and Januar still need regulatory approval.</p></div>
+<div data-c="deal"></div></article>
+</div></section>
+
+<section class="band"><div class="in"><h2>Around the regions</h2><div class="reg">
+<div id="gulf"><h3>UAE and Saudi Arabia</h3><ul><li>Stripe won in-principle approval for two UAE payment licences and expects full licences in 2027.</li><li>The UAE central bank signed Montran to build a new system for high-value bank payments.</li><li>Fuze won a UAE retail payments approval.</li><li>Citi was cleared to open a full-service branch in Saudi Arabia.</li></ul></div>
+<div id="india"><h3>India</h3><ul><li>The Reserve Bank merged 10 payment circulars into one rulebook, effective at once.</li><li>No new proprietary QR codes may be launched.</li><li>All payment fraud, even attempts, must be reported within seven days.</li></ul></div>
+<div><h3>Singapore</h3><ul><li>I found no major December payments decision.</li><li>The key recent step came on 18 November: the PayNow upgrade plan, with shared QR codes from 2027 and new merchant dispute rules in 2028.</li></ul></div>
+</div></div></section>
+
+<section class="band white" id="outage"><div class="in"><h2>Two incidents ran through the holidays</h2><div class="two" style="margin-top:16px">
+<div><h3>Gift cards: Intersolve</h3><p>Adyen saw errors on Intersolve transactions from 2 December, and Intersolve took its platform offline after a cyber incident. On 29 December, Adyen said redemption was likely to stay unavailable until after the new year.</p></div>
+<div><h3>Payouts: Adyen and Chase</h3><p>From 21 December, some US dollar payouts to Chase accounts were returned with an “account number is invalid or missing” error. The cause was still under investigation on 28 December.</p></div></div></div></section>
+
+<section class="band red"><div class="in"><h2>What to watch next</h2><div class="next">
+<div><b>4 January</b><p>FedNow cross-border support goes live. Watch which banks act as intermediaries.</p></div>
+<div><b>18 January</b><p>The US stablecoin law takes effect. Watch for the first approved issuers.</p></div>
+<div><b>Early 2027</b><p>EU publication of the PSR, which fixes the real deadlines.</p></div>
+<div><b>During 2027</b><p>Digital euro pilot, Stripe’s full UAE licences and the first PayNow upgrades.</p></div></div></div></section>
+
+<footer class="band"><div class="in"><h2>Sources</h2><p class="note">Compiled 31 December 2026 from web research. This is a selection, not a complete record of the month. Items marked * were confirmed only through search summaries of the coverage, not by reading the page.</p><ul class="src" id="src"></ul></div></footer>
+<script>{
+const $=i=>document.getElementById(i);
+const E={1:[['Rule','FedNow opens to cross-border','fednow'],['Deal','Visa closes BioCatch, $2.4bn','deals']],2:[['Outage','Intersolve errors begin','outage']],3:[['Deal','Thunes to buy Januar','deals']],4:[['System','FedNow date set: 4 Jan','fednow']],9:[['Licence','Stripe, UAE in-principle','gulf']],10:[['Rule','Digital euro deal','euro'],['Rule','FDIC stablecoin rule','genius']],14:[['Rule','OCC opens stablecoin applications','genius']],15:[['Rule','EU adopts PSR and PSD3','psr']],17:[['Deal','Coinflow raises $42m','deals']],18:[['System','UAE signs new high-value system','gulf']],21:[['Outage','Payouts to Chase returned','outage']],23:[['Rule','Treasury stablecoin rule','genius'],['Licence','Citi, Saudi branch','gulf']],24:[['Rule','India merges payment rules','india']],29:[['Outage','Gift cards still offline','outage']]};
+let h='<div class="day off"></div>';
+for(let d=1;d<=31;d++){const w=new Date(2026,11,d).getDay();if(w%6===0)continue;const e=E[d]||[];
+h+=`<div class="day${e.length?'':' off'}"><time datetime="2026-12-${String(d).padStart(2,'0')}">${d}</time>${e.map(x=>`<a class="ev ${x[0]}" href="#${x[2]}"><b>${x[0]}</b>${x[1]}</a>`).join('')}</div>`}
+$('cal').insertAdjacentHTML('beforeend',h+'<div class="day off"></div>');
+const C={fed:[['Q1',2.73,'2.7m'],['Q2',5,'5.0m'],['Q3',6.38,'6.4m',1]],rtp:[['RTP',150,'about 150m'],['FedNow',6.38,'6.4m',1]],upi:[['October',25.47,'25.5bn'],['November',24.72,'24.7bn',1]],hol:[['Online',13.7,'+13.7%',1],['All sales',5.7,'+5.7%'],['In store',2.9,'+2.9%']],deal:[['Visa, BioCatch',2400,'$2.4bn',1],['Coinflow',42,'$42m raised'],['GoDutch',14,'€12m+ raised'],['Thunes, Januar',0,'Price not disclosed']]};
+for(const e of document.querySelectorAll('[data-c]')){const r=C[e.dataset.c],m=Math.max(...r.map(x=>x[1]));
+e.innerHTML=r.map(x=>`<div class="bar"><span>${x[0]}</span><div class="trk">${x[1]?`<i class="${x[3]?'h':''}" style="width:${x[1]/m*58}%"></i>`:''}<b>${x[2]}</b></div></div>`).join('')}
+$('src').innerHTML=[
+['Federal Reserve, 2026 press releases','https://www.federalreserve.gov/newsevents/pressreleases/2026-press.htm'],
+['Sullivan & Cromwell, FedNow rule memo','https://www.sullcrom.com/insights/memo/2026/December/Federal-Reserve-Board-Permits-Use-FedNow-Cross-Border-Payments'],
+['PYMNTS, FedNow launch date','https://www.pymnts.com/news/cross-border-payments/2026/fednows-instant-cross-border-payment-capabilities-to-launch-jan-4/'],
+['IT Business Net, FedNow quarterly data','https://itbusinessnet.com/2026/12/fednows-853bn-year-comes-with-a-shrinking-average-payment/'],
+['Digital Transactions, FedNow and RTP volumes','https://www.digitaltransactions.net/fednow-says-42-of-participants-only-use-it-for-instant-payments/'],
+['Stibbe, PSD3 and PSR adopted','https://www.stibbe.com/publications-and-insights/what-changes-now-that-the-european-parliament-has-adopted-psd3-and-the'],
+['The Paypers, PSR timing','https://thepaypers.com/regulations/news/eu-parliament-committee-backs-psd3-and-psr-ahead-of-plenary-vote'],
+['EU Council, digital euro agreement*','https://www.consilium.europa.eu/en/press/press-releases/2026/12/10/single-currency-package-council-and-parliament-secure-agreement-on-digital-euro-and-cash-safeguards/'],
+['Continental Patriot (opinion), digital euro details','https://continentalpatriot.com/articles/digital-euro-deal-cash-saved-3000-cap-ministers-hold-dial'],
+['FDIC, final rule','https://www.fdic.gov/news/press-releases/2026/fdic-board-approves-final-rule-implementing-genius-act'],
+['US Treasury, final rule','https://home.treasury.gov/news/press-releases/sb0721'],
+['Legal 500, OCC applications','https://www.legal500.com/intelligence/united-states/finance-and-banking/occ-opens-genius-act-application-window-as-fdic-finalizes-stablecoin-issuer-rules'],
+['BioCatch, Visa acquisition completed*','https://www.biocatch.com/press-release/visa-completes-acquisition-of-biocatch'],
+['FX News Group, Thunes and Januar','https://fxnewsgroup.com/forex-news/payments/thunes-to-acquire-digital-asset-and-payment-infrastructure-provider-januar/'],
+['FinTech Global, Coinflow and GoDutch','https://fintech.global/category/fintech-news/fintech-investments/'],
+['The Paypers, Stripe in the UAE','https://thepaypers.com/payments/news/stripe-secures-in-principle-approval-for-payment-licences-in-the-uae'],
+['Fintech News UAE, Montran','https://fintechnews.ae/35994/payments/real-time-gross-settlement-uae-cbuae-montran/'],
+['Fintech News UAE, Fuze','https://fintechnews.ae/35972/payments/fuze-finance-uae-licence-payments-cbuae-dfsa/'],
+['The National, Citi in Saudi Arabia*','https://thenationalnews.com/business/banking/2026/12/23/citi-receives-approval-to-open-full-service-banking-branch-in-saudi-arabia'],
+['Asianet Newsable, RBI directions','https://newsable.asianetnews.com/business/rbi-issues-consolidated-payment-systems-directions-2026-for-digital-india-articleshow-rcsdnbe'],
+['Zee Business, UPI in November*','https://www.zeebiz.com/india/news-upi-transactions-november-2026-24-72-billion-transactions-406248'],
+['MAS, PayNow Generation 2 roadmap','https://www.mas.gov.sg/news/media-releases/2026/mas-and-abs-set-out-paynow-generation-2-implementation-roadmap'],
+['PYMNTS, Adyen and Intersolve','https://pymnts.com/digital-payments/2026/adyen-contends-with-chase-payout-returns-and-intersolve-outage'],
+['Investing.com, holiday sales','https://investing.com/news/stock-market-news/visa-mastercard-report-strongest-us-holiday-retail-sales-since-2022-93CH-5104409']
+].map(s=>`<li><a href="${s[1]}">${s[0].replace('&','&amp;')}</a></li>`).join('');
+}</script></body></html>
