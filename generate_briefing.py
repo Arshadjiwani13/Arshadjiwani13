@@ -13,8 +13,8 @@ from reportlab.platypus import (
 from reportlab.platypus import PageBreak
 from reportlab.lib.colors import HexColor
 
-DATE = "April 24, 2026"
-OUTPUT = "/home/user/Arshadjiwani13/Daily_Payments_Fintech_Brief_2026-04-24.pdf"
+DATE = "December 31, 2026"
+OUTPUT = "/home/user/Arshadjiwani13/Daily_Payments_Fintech_Brief_2026-12-31.pdf"
 
 NAVY   = HexColor("#0F3782")
 LBLUE  = HexColor("#4A90D9")
@@ -118,323 +118,77 @@ def bullets(items, s):
     return [Paragraph(f"• &nbsp; {item}", s["bullet"]) for item in items]
 
 
+def item(s, n, h, what, why, region, players, tag, nov):
+    b = [Paragraph(f"{n} {h}", s["headline"]),
+         Paragraph("<b>What happened:</b> " + what, s["body"]),
+         Paragraph("Why it matters", s["sub_lbl"])] + bullets(why, s)
+    b += [Spacer(1, 1*mm), tag_row(tag, nov, region, players, s), Spacer(1, 2*mm)]
+    return KeepTogether(b)
+
+
 def build_story(s):
-    story = []
-
-    # Cover
-    story.append(cover_block(s))
-    story.append(Spacer(1, 8*mm))
-
-    # ── SECTION 1 ──────────────────────────────────────────────────────────────
-    story.append(section_header("1.", "TOP PAYMENTS HEADLINES", s))
-    story.append(Spacer(1, 3*mm))
-
-    headlines = [
-        {
-            "num": "1.",
-            "headline": "Federal Reserve Proposes Cross-Border Expansion for FedNow",
-            "what": (
-                "On April 8, 2026, the Federal Reserve issued a formal proposal to amend Regulation J "
-                "Subpart C, which governs FedNow®. The amendment would allow U.S. member banks to "
-                "designate non-Federal Reserve intermediaries to handle the international leg of "
-                "cross-border transfers — effectively making FedNow capable of settling the domestic "
-                "USD leg of international payments instantly. The public comment window closes June 7, 2026."
-            ),
-            "why": [
-                "FedNow has been domestic-only since launch; this is the first structural step toward making it a cross-border-capable settlement rail.",
-                "Correspondent banks and specialist PSPs can become designated intermediaries — reshaping competitive positioning for USD cross-border corridors.",
-                "Persistent challenges include FX processing complexity, multi-jurisdiction compliance, and still-low FedNow adoption among smaller U.S. institutions.",
-                "Creates competitive pressure on SWIFT, card rails, and fintech cross-border players for domestic USD settlement legs.",
-            ],
-            "region": "United States",
-            "players": "Federal Reserve, U.S. banks, correspondent banks, cross-border PSPs",
-            "tag": "Cross-Border / RTP",
-            "novelty": "New today",
-        },
-        {
-            "num": "2.",
-            "headline": "Project Nexus Enters Live Implementation — Philippines Confirms Connectivity",
-            "what": (
-                "Nexus Global Payments (NGP), incorporated in Singapore by BIS and five central bank "
-                "partners (MAS, RBI, Bank Negara Malaysia, BSP Philippines, Bank of Thailand), is "
-                "progressing toward live implementation of the world's first multilateral instant "
-                "cross-border payment scheme. The Philippines' BSP confirmed integration alignment "
-                "in March 2026, with full onboarding targeted by mid-2027. The scheme targets "
-                "sub-60-second settlement across five national IPS networks, serving 1.7 billion people."
-            ),
-            "why": [
-                "Unlike bilateral instant payment linkages, Nexus creates a hub-and-spoke scheme layer enabling any-to-any corridor connectivity via a single connection.",
-                "PSPs in connected markets must rethink corridor pricing, FX liquidity management, and compliance architecture against a 2027 live horizon.",
-                "Singapore's role as NGP's incorporation jurisdiction reinforces its position as Asia-Pacific's payments infrastructure anchor.",
-                "Central bank-backed multilateral infrastructure reduces fragmentation risk inherent in bilateral linkage proliferation.",
-            ],
-            "region": "Singapore / Asia-Pacific",
-            "players": "MAS, BIS, RBI, Bank Negara Malaysia, BSP Philippines, Bank of Thailand, NGP",
-            "tag": "RTP / Cross-Border / Infrastructure",
-            "novelty": "Follow-up with material update",
-        },
-        {
-            "num": "3.",
-            "headline": "SWIFT ISO 20022: Pricing Penalties Active, Structured Address Deadline Approaching",
-            "what": (
-                "Following the end of the MT/MX coexistence period in November 2025, SWIFT activated "
-                "automatic surcharges from January 1, 2026 for institutions still relying on in-flow "
-                "translation services or contingency MT processing. SEPA version 3.7 is now mandatory, "
-                "introducing updated pain.001.001.09 credit transfer and pain.008.001.08 direct debit "
-                "formats. A hard deadline for fully structured postal address fields (structured country "
-                "code and town name minimum) applies from November 2026."
-            ),
-            "why": [
-                "SWIFT's pricing lever is the most direct mechanism to accelerate compliance — institutions now face real and escalating cost consequences for inaction.",
-                "Unstructured legacy address data is a systemic AML/sanctions weakness; structured ISO 20022 data directly enhances screening precision and reduces false positives.",
-                "Banks with large corporate client bases face active data remediation programs to meet November 2026 structured address requirements.",
-                "SEPA 3.7 changes cascade into ERP/TMS configurations — payment factories and corporate treasury integrations require format-level updates now.",
-            ],
-            "region": "Global / Europe",
-            "players": "SWIFT, eurozone payment operators, corporate treasuries, TMS/ERP vendors",
-            "tag": "Infrastructure / Regulation",
-            "novelty": "Escalation — cost penalties now active",
-        },
-        {
-            "num": "4.",
-            "headline": "CBUAE Tightens AML/CFT Expectations; Open Finance Now a Licensed Activity",
-            "what": (
-                "The Central Bank of the UAE published revised AML/CFT/CPF guidance on April 16, 2026, "
-                "signaling a structural shift from procedural compliance toward continuous, "
-                "technology-enabled risk management. This follows the landmark CBUAE Law (Federal "
-                "Decree-Law No. 6 of 2025), effective September 2025, which brought open finance "
-                "service providers and virtual asset payment services explicitly within CBUAE "
-                "licensing scope for the first time. Newly in-scope entities have until September 16, 2026 to regularise."
-            ),
-            "why": [
-                "Open finance providers and VA payment services are now explicitly licensed activities — a major regulatory perimeter expansion with real licensing and capital implications.",
-                "The shift to continuous, technology-enabled risk monitoring raises the bar for RegTech adoption across UAE-regulated payment firms.",
-                "Combined with the Consumer Protection Regulation (issued April 15, 2026), CBUAE is executing a synchronized multi-dimensional regulatory modernization.",
-                "September 2026 creates a compressed compliance runway for embedded finance and crypto-payment operators in the UAE.",
-            ],
-            "region": "UAE / GCC",
-            "players": "CBUAE, payment service providers, open finance platforms, VA payment services, RegTech firms",
-            "tag": "Regulation / Fraud-Risk",
-            "novelty": "New today",
-        },
-        {
-            "num": "5.",
-            "headline": "MAS Calls for PFMI-Standard Oversight of Systemic Stablecoins at IMF Meetings",
-            "what": (
-                "At the IMF Spring Meetings on April 13, 2026, a senior MAS official called for "
-                "stablecoins with systemic payment relevance to be assessed under the Principles for "
-                "Financial Market Infrastructures (PFMI) — the same standards applied to systemically "
-                "important payment systems, CCPs, and CSDs. This positions MAS as a global leader in "
-                "applying robust FMI regulation to large-scale stablecoin networks rather than "
-                "treating them as a distinct asset class."
-            ),
-            "why": [
-                "PFMI application to stablecoins would impose settlement finality, liquidity risk management, operational resilience, and governance standards currently required of central infrastructure.",
-                "This significantly raises the compliance bar for large stablecoin issuers seeking payment-system scale, narrowing regulatory arbitrage.",
-                "MAS is positioning Singapore as the intellectual framework-setter for stablecoin payment governance — differentiating from U.S. and EU approaches.",
-                "PSPs and banks building stablecoin payment overlays must monitor whether PFMI criteria become a licensing or interoperability prerequisite.",
-            ],
-            "region": "Singapore / Global",
-            "players": "MAS, IMF, global stablecoin issuers, BIS, central banks",
-            "tag": "Stablecoins / Regulation / Market Structure",
-            "novelty": "New today",
-        },
-    ]
-
-    for h in headlines:
-        block = []
-        block.append(Paragraph(f"{h['num']}  {h['headline']}", s["headline"]))
-        block.append(Paragraph("What happened:", s["sub_lbl"]))
-        block.append(Paragraph(h["what"], s["body"]))
-        block.append(Paragraph("Why it matters:", s["sub_lbl"]))
-        block.extend(bullets(h["why"], s))
-        block.append(Spacer(1, 2*mm))
-        block.append(tag_row(h["tag"], h["novelty"], h["region"], h["players"], s))
-        block.append(Spacer(1, 3*mm))
-        block.append(HRFlowable(width="100%", thickness=0.5, color=SILVER))
-        block.append(Spacer(1, 3*mm))
-        story.append(KeepTogether(block))
-
-    # ── SECTION 2 ──────────────────────────────────────────────────────────────
-    story.append(PageBreak())
-    story.append(section_header("2.", "MAJOR FINTECH HEADLINES", s))
-    story.append(Spacer(1, 3*mm))
-
-    fintech = [
-        {
-            "num": "1.",
-            "headline": "Embedded Finance Passes $197bn in 2026 — Infrastructure Layer Captures Outsized Value",
-            "what": (
-                "The embedded finance market has grown from $148bn in 2025 to a projected $197bn "
-                "in 2026, maintaining a ~31% CAGR through 2034. Growth is concentrated in B2B "
-                "infrastructure — payments APIs, compliance-as-a-service, embedded lending tooling — "
-                "rather than consumer-facing neobank distribution. 2025 recorded the highest-ever "
-                "fintech M&A transaction count, and 2026 is expected to be an execution and "
-                "consolidation year for infrastructure players."
-            ),
-            "why": (
-                "The shift from consumer fintech to infrastructure fintech redefines where margin "
-                "pools accrue. Platform-layer players — BaaS, orchestration, compliance APIs — "
-                "are capturing value previously held in distribution. For payments product leaders, "
-                "orchestration and API-led connectivity are becoming durable structural moats, not "
-                "just operational necessities."
-            ),
-            "strategic": "Infrastructure-first embedded finance is outpacing consumer neobanks as the primary value-capture layer in 2026.",
-        },
-        {
-            "num": "2.",
-            "headline": "Ripple Secures Expanded MAS MPI License — Institutional Digital Payments Widen",
-            "what": (
-                "Ripple obtained an expanded Major Payment Institution (MPI) license from MAS, "
-                "allowing broader institutional digital payment services in Singapore. This positions "
-                "Ripple to serve regulated institutional cross-border payment flows in the Singapore "
-                "market, complementing existing corridor operations in the Middle East and Asia-Pacific."
-            ),
-            "why": (
-                "In the context of Project Nexus and Singapore's role as a regional cross-border "
-                "payments hub, a regulated institutional digital asset payment player with MAS "
-                "approval adds a new competitive vector against traditional correspondent banking "
-                "and remittance corridors. The MPI license signals MAS's continued openness to "
-                "regulated digital payment rails alongside traditional infrastructure."
-            ),
-            "strategic": "MAS-licensed digital asset payment infrastructure is becoming a credible institutional option in Singapore cross-border corridors.",
-        },
-    ]
-
-    for h in fintech:
-        block = []
-        block.append(Paragraph(f"{h['num']}  {h['headline']}", s["headline"]))
-        block.append(Paragraph("What happened:", s["sub_lbl"]))
-        block.append(Paragraph(h["what"], s["body"]))
-        block.append(Paragraph("Why it matters to fintech / payments:", s["sub_lbl"]))
-        block.append(Paragraph(h["why"], s["body"]))
-        block.append(Paragraph("Strategic relevance:", s["sub_lbl"]))
-        block.append(Paragraph(h["strategic"], s["italic"]))
-        block.append(Spacer(1, 3*mm))
-        block.append(HRFlowable(width="100%", thickness=0.5, color=SILVER))
-        block.append(Spacer(1, 3*mm))
-        story.append(KeepTogether(block))
-
-    # ── SECTION 3 ──────────────────────────────────────────────────────────────
-    story.append(section_header("3.", "WHAT MATTERS MOST", s))
-    story.append(Spacer(1, 3*mm))
-
-    themes = [
-        (
-            "▶  Domestic instant rails are going cross-border — and competing for the same flows.",
-            "FedNow's cross-border proposal and Project Nexus's live-implementation phase signal that "
-            "the RTP infrastructure layer is extending internationally. This is not marginal: it "
-            "redraws the competitive boundary between domestic settlement, correspondent banking, and "
-            "specialist cross-border rails. The 2027 horizon is structurally significant for USD and "
-            "ASEAN corridor strategies."
-        ),
-        (
-            "▶  Regulatory perimeter expansion is accelerating across key payments hubs.",
-            "UAE's CBUAE Law and MAS's PFMI stablecoin stance both reflect deliberate expansion of "
-            "the regulatory perimeter to cover open finance, digital assets, and technology enablers "
-            "of payments. Firms operating across these jurisdictions face compressed timelines for "
-            "licensing uplift, governance restructuring, and technology-enabled compliance investment."
-        ),
-        (
-            "▶  ISO 20022 data quality is becoming a cost and risk variable, not just a compliance exercise.",
-            "SWIFT's pricing penalties for non-compliant address data and SEPA 3.7 mandatory adoption "
-            "shift ISO 20022 from a migration project to an ongoing operational and risk management "
-            "discipline. Institutions that invest in structured data quality will derive compounding "
-            "returns in fraud detection, sanctions screening, and STP — outperforming those treating "
-            "it as a one-time project."
-        ),
-    ]
-
-    for title, body in themes:
-        story.append(Paragraph(title, s["theme_title"]))
-        story.append(Paragraph(body, s["body"]))
-        story.append(Spacer(1, 3*mm))
-
-    # ── SECTION 4 ──────────────────────────────────────────────────────────────
-    story.append(section_header("4.", "IMPLICATIONS FOR A PAYMENTS PRODUCT LEADER", s))
-    story.append(Spacer(1, 3*mm))
-
-    implications = [
-        (
-            "1.  Monitor the FedNow cross-border comment period closely (closes June 7).",
-            "The comment window will reveal which correspondent banks and PSPs are positioning as "
-            "designated intermediaries for cross-border FedNow flows. This shapes competitive "
-            "architecture for USD corridors through 2027+. If your firm handles USD cross-border "
-            "payments, a formal regulatory response may be warranted to influence the intermediary "
-            "framework before it crystallises."
-        ),
-        (
-            "2.  Accelerate Project Nexus readiness if you operate in ASEAN or India corridors.",
-            "With NGP incorporated and live implementation underway, PSPs in connected markets need "
-            "to begin technical integration planning now. The mid-2027 onboarding timeline is closer "
-            "than it appears. Early movers on API connectivity, FX liquidity for Nexus corridors, "
-            "and compliance alignment will have structural first-mover advantages."
-        ),
-        (
-            "3.  Treat ISO 20022 structured data as a product and risk asset, not just a compliance task.",
-            "SWIFT's January 2026 pricing penalties are the opening move; November 2026 structured "
-            "address hard deadline is the closing one. Leaders who frame this as a data quality "
-            "program — investing in enrichment pipelines, client data remediation, and downstream "
-            "ML-based fraud and sanctions benefit — will outperform those running it as a one-time "
-            "migration workstream."
-        ),
-    ]
-
-    for title, body in implications:
-        block = []
-        block.append(Paragraph(title, s["theme_title"]))
-        block.append(Paragraph(body, s["body"]))
-        block.append(Spacer(1, 2*mm))
-        story.append(KeepTogether(block))
-
-    # ── SECTION 5 ──────────────────────────────────────────────────────────────
-    story.append(section_header("5.", "OPTIONAL WATCHLIST — Watch Next", s))
-    story.append(Spacer(1, 3*mm))
-
-    watchlist = [
-        (
-            "●  RTP Network (TCH) domestic-correspondent launch — September 2026.",
-            "The Clearing House's RTP network is targeting September 2026 for domestic-correspondent "
-            "activity as a precursor to full cross-border capability. Watch for intermediary "
-            "announcements and competitive positioning from Visa, Mastercard, and digital-asset "
-            "cross-border players."
-        ),
-        (
-            "●  CBUAE licensing deadline for newly in-scope firms — September 16, 2026.",
-            "The six-month window for open finance providers and VA payment services to regularise "
-            "under the CBUAE Law closes in September. Watch for a wave of license applications and "
-            "potential enforcement actions against non-compliant operators in the UAE market."
-        ),
-        (
-            "●  Cross-border data interoperability standards — BIS/FSB/FATF framework convergence.",
-            "Global payments move fast, but jurisdictional data rules and structured messaging gaps "
-            "are creating new 'data border' bottlenecks. Watch for BIS, FSB G20 cross-border "
-            "payments roadmap, and FATF to issue coordinated frameworks addressing data interoperability "
-            "in cross-border payment flows — a structural constraint that no single rail can solve alone."
-        ),
-    ]
-
-    for title, body in watchlist:
-        block = []
-        block.append(Paragraph(title, s["watchlbl"]))
-        block.append(Paragraph(body, s["body"]))
-        block.append(Spacer(1, 2*mm))
-        story.append(KeepTogether(block))
-
-    # Disclaimer
-    story.append(Spacer(1, 4*mm))
-    story.append(HRFlowable(width="100%", thickness=0.3, color=SILVER))
-    story.append(Paragraph(
-        "This briefing is compiled from publicly available sources including central bank publications, "
-        "regulatory releases, and reputable financial media. It is intended for informational purposes "
-        "only and does not constitute investment, legal, or regulatory advice. Key sources: "
-        "Federal Reserve (federalreserve.gov), MAS (mas.gov.sg), SWIFT (swift.com), BIS (bis.org), "
-        "CBUAE (centralbank.ae), American Banker, PYMNTS, Payment Expert, Sullivan &amp; Cromwell, "
-        "White &amp; Case, Norton Rose Fulbright, FXC Intelligence.",
-        s["footer_note"]
-    ))
-
-    return story
+    st = [cover_block(s), Spacer(1, 4*mm)]
+    st.append(Paragraph("Source note: search coverage this run surfaced no verifiable items dated strictly within the last 24 hours (holiday week). "
+        "Items below are the most decision-relevant developments of the past ~4 weeks, each dated; none repeats the April 24 brief except where labelled as an update.", s["footer_note"]))
+    st += [section_header("1.", "TOP PAYMENTS HEADLINES", s), Spacer(1, 3*mm)]
+    st.append(item(s, "1.", "Update to prior story: FedNow cross-border rule finalised, live 4 January 2027",
+        "The Federal Reserve Board approved final amendments to Regulation J on 1 December (Federal Register 4 December), effective 4 January 2027. FedNow can now carry the US domestic leg of cross-border payments via intermediary banks, using ISO 20022; the international leg stays on existing correspondent arrangements. Enrolment details are not yet published, and participation is voluntary.",
+        ["Moves the April proposal to a dated go-live: product teams have days, not quarters, to define positioning.",
+         "Intermediary-bank designation creates a role for correspondents and specialist PSPs in USD instant settlement; a direct pressure point for SWIFT gpi and card-based cross-border flows.",
+         "Real test is operational: FX, sanctions screening and cut-offs across time zones, not the rail itself."],
+        "United States", "Federal Reserve, FedNow participants, correspondent banks, cross-border PSPs", "Cross-Border", "Follow-up with material update"))
+    st.append(item(s, "2.", "UAE–Azerbaijan: first live Digital Dirham payment over CBUAE's Jisr platform",
+        "On 21 December, ADIB and Azer-Turk Bank completed the first live UAE–Azerbaijan payment using the Digital Dirham via Jisr, under CBUAE and Central Bank of Azerbaijan supervision. Azerbaijan's central bank had agreed in November to join Jisr as a lead participant.",
+        ["Shows CBUAE using wholesale CBDC and a central-bank-run platform as a corridor strategy, not just a domestic retail project.",
+         "Bank-to-bank, central-bank-supervised model sidesteps correspondent chains and is a template for GCC and trade-partner corridors.",
+         "Public sources conflict on retail availability of the Digital Dirham; treat retail timing as unconfirmed."],
+        "UAE / Azerbaijan", "CBUAE, ADIB, Azer-Turk Bank, Central Bank of Azerbaijan", "Cross-Border", "New today (relative to prior brief)"))
+    st.append(item(s, "3.", "Mollie to acquire GoCardless: cards, local methods and bank payments under one roof",
+        "Announced 11 December: Dutch PSP Mollie is acquiring UK bank-payments firm GoCardless, creating a provider covering cards, local payment methods and A2A/direct debit for 350,000+ businesses.",
+        ["A2A and recurring bank payments are being absorbed into full-stack PSPs rather than staying standalone: relevant to open finance and variable-recurring-payment strategy.",
+         "Raises the bar for acquirers and gateways: A2A is becoming a checkout default option, not an add-on.",
+         "Integration of mandate and open-banking rails with card-centric platforms is the execution risk."],
+        "Europe / UK", "Mollie, GoCardless", "M&A", "Escalation / broader impact today"))
+    st.append(item(s, "4.", "Thunes to acquire Januar: stablecoin and fiat funding in a single settlement flow",
+        "Singapore-headquartered Thunes agreed (3 December) to buy Denmark's Januar, a digital-asset and payment infrastructure provider, subject to regulatory approval. Thunes network members would be able to fund payments in stablecoins and convert between fiat and digital assets within one settlement system.",
+        ["Stablecoins are being treated as a funding and liquidity layer inside cross-border networks, not a consumer-facing product.",
+         "Relevant to Singapore-based hubs: pre-funding and treasury cost on emerging-market corridors is the commercial target.",
+         "Regulatory approval and licensing treatment across MAS and EU regimes will define pace."],
+        "Singapore / Europe", "Thunes, Januar", "Stablecoins", "Follow-up with material update"))
+    st.append(item(s, "5.", "Singapore PayNow Gen 2 roadmap: QR interoperability, richer data, scam safeguards",
+        "MAS and ABS published the Phase 2 roadmap (MAS release dated 18 November; law-firm coverage in mid-December). Milestones: SGQR+ switch limited rollout and enhanced PayNow data fields from 2027; higher-value government payments with one agency in late 2027; deep-linking, regional QR links and staged dispute/refund/fraud safeguards for person-to-merchant payments in 2028. MAS will also develop a Future Payment Rails Blueprint and study AI-agent payments, micropayments and tokenised credentials.",
+        ["Adds structured data and consumer-protection rules to an RTP rail: a template for how ISO 20022 richness reaches the merchant edge.",
+         "Person-to-merchant dispute rules are a direct product requirement for banks and PSPs offering A2A at checkout.",
+         "Not new today; included because 2027 build windows are now defined. Date discrepancies between sources noted."],
+        "Singapore", "MAS, ABS, Singapore banks, SPaN", "Regulation", "Follow-up with material update"))
+    st.append(PageBreak())
+    st += [section_header("2.", "MAJOR FINTECH HEADLINES", s), Spacer(1, 3*mm)]
+    st.append(Paragraph("No major non-payments fintech development worth including today. Payments-adjacent consolidation (Mollie/GoCardless, Thunes/Januar) is covered above; "
+        "a reported Nuvei–Payoneer ($2.75bn) deal appeared in one listing but could not be verified against a primary source and is excluded.", s["body"]))
+    st.append(Spacer(1, 4*mm))
+    st += [section_header("3.", "WHAT MATTERS MOST", s), Spacer(1, 3*mm)]
+    for t, b in [
+        ("Instant rails are going cross-border by design.", "FedNow's intermediary model and UAE's Jisr both extend domestic or central-bank infrastructure outward, compressing the correspondent layer."),
+        ("A2A is being absorbed into full-stack PSPs.", "Mollie/GoCardless and PayNow Gen 2 deep-linking point to A2A becoming a standard checkout rail with its own dispute and data rules."),
+        ("Stablecoins as plumbing, not product.", "Thunes/Januar positions stablecoins as a liquidity and funding layer inside regulated networks.")]:
+        st += [Paragraph(t, s["theme_title"]), Paragraph(b, s["body"])]
+    st.append(Spacer(1, 4*mm))
+    st += [section_header("4.", "IMPLICATIONS FOR A PAYMENTS PRODUCT LEADER", s), Spacer(1, 3*mm)]
+    for t, b in [
+        ("Monitor: FedNow enrolment guidance.", "Once published, decide whether to act as originator, intermediary or beneficiary-side provider for USD corridors; ISO 20022 field mapping is the early build item."),
+        ("Strategic bet strengthening: A2A with embedded protections.", "Dispute, refund and fraud safeguards for person-to-merchant A2A (MAS) and recurring bank payments (GoCardless) are becoming table stakes."),
+        ("Platform shift: central-bank-run corridors.", "Jisr-type platforms and tokenised settlement may bypass bank-run correspondent flows in GCC trade corridors; assess connectivity and liquidity roles early.")]:
+        st += [Paragraph(t, s["theme_title"]), Paragraph(b, s["body"])]
+    st.append(Spacer(1, 4*mm))
+    st += [section_header("5.", "WATCHLIST — Watch Next", s), Spacer(1, 3*mm)]
+    for t, b in [
+        ("GENIUS Act effective date (around mid-January 2027).", "Effective on the earlier of 18 months after enactment (18 July 2025) or 120 days after final rules; check whether Treasury/OCC rules land first."),
+        ("Euro-area instant payments and digital euro legislation.", "Reports of a digital euro legal framework agreement are single-sourced; instant payment deadlines cited inconsistently (April vs July 2027). Verify against ECB/Council."),
+        ("Shift4's Westpay offer (Sweden).", "Small, but the acceptance period ends February 2027; a signal of US acquirers buying European acquiring footprint.")]:
+        st += [Paragraph(t, s["watchlbl"]), Paragraph(b, s["body"])]
+    st.append(HRFlowable(width="100%", thickness=0.3, color=SILVER))
+    st.append(Paragraph("Compiled from public sources: Federal Reserve, MAS, WAM/CBUAE, Allen &amp; Gledhill, Khaleej Times, Dealroom, PYMNTS, Digital Transactions, Crypto Briefing. Several items rely on secondary reporting; verify against primary sources before acting. Informational only.", s["footer_note"]))
+    return st
 
 
 def on_page(canvas, doc):
